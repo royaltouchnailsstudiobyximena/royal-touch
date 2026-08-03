@@ -154,9 +154,9 @@
 
                     <div id="paso-4" class="hidden space-y-3">
                         <h4 class="text-xs font-bold text-gray-400 uppercase">Tus Datos</h4>
-                        <input type="text" id="cli-nombre" placeholder="Nombre completo" class="w-full p-2.5 border rounded-xl text-xs">
-                        <input type="email" id="cli-email" placeholder="Correo electrónico" class="w-full p-2.5 border rounded-xl text-xs">
-                        <input type="tel" id="cli-tel" placeholder="WhatsApp" class="w-full p-2.5 border rounded-xl text-xs">
+                        <input type="text" id="cli-nombre" placeholder="Nombre completo" class="w-full p-2.5 border rounded-xl text-xs" oninput="validarPaso4()">
+                        <input type="email" id="cli-email" placeholder="Correo electrónico" class="w-full p-2.5 border rounded-xl text-xs" oninput="validarPaso4()">
+                        <input type="tel" id="cli-tel" placeholder="WhatsApp" class="w-full p-2.5 border rounded-xl text-xs" oninput="validarPaso4()">
                         <div class="bg-pink-50 p-3 rounded-xl border text-[11px] space-y-1 text-gray-600">
                             <p class="font-bold text-gray-700">Resumen:</p>
                             <p>✨ Servicio: <span id="r-servicio">-</span></p>
@@ -308,9 +308,7 @@
             document.getElementById('app-footer').classList.remove('hidden');
             document.getElementById('barra-progreso').classList.remove('hidden');
             
-            const btnCont = document.getElementById('btn-continuar');
-            btnCont.disabled = true;
-            btnCont.classList.add('opacity-50', 'cursor-not-allowed');
+            desactivarBtn();
         }
 
         function seleccionarServicio(s, p, d, el) {
@@ -337,12 +335,32 @@
         
         function chkPaso3() { if(datos.fecha && datos.hora) activarBtn(); }
 
-        function activarBtn() {
-            const b = document.getElementById('btn-continuar');
-            b.disabled = false; b.classList.remove('opacity-50', 'cursor-not-allowed');
+        // Validación en vivo para el Paso 4
+        function validarPaso4() {
+            const nombre = document.getElementById('cli-nombre').value.trim();
+            const email = document.getElementById('cli-email').value.trim();
+            const tel = document.getElementById('cli-tel').value.trim();
+            if (nombre !== '' && email !== '' && tel !== '') {
+                activarBtn();
+            } else {
+                desactivarBtn();
+            }
         }
 
-        function avanzarPaso() {
+        function activarBtn() {
+            const b = document.getElementById('btn-continuar');
+            b.disabled = false;
+            b.classList.remove('opacity-50', 'cursor-not-allowed');
+        }
+
+        function desactivarBtn() {
+            const b = document.getElementById('btn-continuar');
+            b.innerText = 'Continuar';
+            b.disabled = true;
+            b.classList.add('opacity-50', 'cursor-not-allowed');
+        }
+
+        async function avanzarPaso() {
             if (paso === 1) {
                 datos.profesional = 'Ximena Babativa';
             }
@@ -352,13 +370,54 @@
                 document.getElementById('r-profesional').innerText = datos.profesional;
                 document.getElementById('r-fecha').innerText = `${datos.fecha} ${datos.hora}`;
             }
+
+            // PASO FINAL: ENVIAR DATOS A MAKE.COM
             if(paso === 4) {
-                document.getElementById('paso-4').classList.add('hidden');
-                document.getElementById('paso-5').classList.remove('hidden');
-                document.getElementById('app-footer').classList.add('hidden');
-                document.getElementById('barra-progreso').classList.add('hidden');
+                const nombre = document.getElementById('cli-nombre').value.trim();
+                const email = document.getElementById('cli-email').value.trim();
+                const tel = document.getElementById('cli-tel').value.trim();
+
+                if (!nombre || !email || !tel) {
+                    alert('Por favor completa todos los campos de contacto.');
+                    return;
+                }
+
+                const payload = {
+                    ...datos,
+                    cliente_nombre: nombre,
+                    cliente_email: email,
+                    cliente_telefono: tel
+                };
+
+                const btn = document.getElementById('btn-continuar');
+                btn.innerText = 'Agendando...';
+                btn.disabled = true;
+
+                try {
+                    // WEBHOOK CONECTADO A MAKE.COM
+                    const WEBHOOK_URL = "https://hook.us2.make.com/pepa08t0k92q4hvjbhx2jdt694lk1pzu";
+
+                    await fetch(WEBHOOK_URL, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    // Transición a pantalla de Éxito
+                    document.getElementById('paso-4').classList.add('hidden');
+                    document.getElementById('paso-5').classList.remove('hidden');
+                    document.getElementById('app-footer').classList.add('hidden');
+                    document.getElementById('barra-progreso').classList.add('hidden');
+
+                } catch (error) {
+                    console.error('Error al enviar la reserva:', error);
+                    alert('Hubo un error al procesar el agendamiento. Por favor intenta de nuevo.');
+                    btn.innerText = 'Continuar';
+                    btn.disabled = false;
+                }
                 return;
             }
+
             document.getElementById(`paso-${paso}`).classList.add('hidden');
             document.getElementById(`tab-${paso}`).classList.remove('tab-active');
             paso++;
@@ -367,9 +426,10 @@
             
             if (paso === 2) {
                 activarBtn();
+            } else if (paso === 4) {
+                validarPaso4();
             } else {
-                document.getElementById('btn-continuar').disabled = true;
-                document.getElementById('btn-continuar').classList.add('opacity-50', 'cursor-not-allowed');
+                desactivarBtn();
             }
         }
     </script>
