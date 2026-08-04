@@ -42,6 +42,7 @@
 
     <main class="flex-1 max-w-6xl w-full mx-auto p-4 md:p-6">
 
+        <!-- SECCIÓN 1: INICIO -->
         <section id="sec-pagina-inicio" class="space-y-8 animate-fade-in">
             <div class="bg-white rounded-3xl p-6 md:p-12 shadow-xl border border-pink-100 flex flex-col md:flex-row items-center justify-between gap-8">
                 <div class="space-y-4 text-center md:text-left md:w-1/2">
@@ -65,6 +66,7 @@
             </div>
         </section>
 
+        <!-- SECCIÓN 2: AGENDAMIENTO -->
         <section id="sec-pagina-agendar" class="hidden flex justify-center">
             <div class="w-full sm:max-w-md bg-white min-h-[600px] rounded-3xl shadow-2xl flex flex-col justify-between overflow-hidden relative border border-pink-100">
                 <div class="p-4 bg-white border-b border-pink-100 flex flex-col items-center">
@@ -81,6 +83,7 @@
                 </div>
 
                 <div class="flex-1 p-4 overflow-y-auto">
+                    <!-- PASO 1 -->
                     <div id="paso-1" class="space-y-3">
                         <h4 class="text-xs font-bold text-gray-400 uppercase">Servicios</h4>
                         <div class="space-y-2">
@@ -111,6 +114,7 @@
                         </div>
                     </div>
 
+                    <!-- PASO 2 -->
                     <div id="paso-2" class="hidden space-y-3">
                         <h4 class="text-xs font-bold text-gray-400 uppercase">Especialista Asignada</h4>
                         <div class="flex justify-center">
@@ -124,29 +128,33 @@
                         </div>
                     </div>
 
+                    <!-- PASO 3 -->
                     <div id="paso-3" class="hidden space-y-3">
                         <h4 class="text-xs font-bold text-gray-400 uppercase">Fecha y Hora</h4>
-                        <input type="date" id="input-fecha" class="w-full p-2.5 border rounded-xl text-xs" onchange="validarFecha()">
+                        <input type="date" id="input-fecha" class="w-full p-2.5 border rounded-xl text-xs" onchange="validarDisponibilidadGoogleAPI()">
                         
-                        <p id="msg-horarios" class="text-[11px] text-gray-400 text-center pt-1">Selecciona una fecha para ver turnos disponibles</p>
+                        <p id="msg-horarios-info" class="text-[11px] text-pink-600 text-center py-4 font-semibold">
+                            Selecciona una fecha para ver turnos disponibles
+                        </p>
                         
-                        <div id="contenedor-horas" class="grid grid-cols-1 gap-2 pt-1 hidden">
-                            <button type="button" class="btn-hora border p-3 rounded-xl text-xs font-bold transition hover:bg-pink-100" data-hora="10:00:00" data-texto="10:00 AM" onclick="seleccionarHora('10:00:00', '10:00 AM', this)">
+                        <div id="contenedor-horas" class="grid grid-cols-1 gap-2 pt-2 hidden">
+                            <button type="button" id="btn-10am" class="btn-hora border p-3 rounded-xl text-xs font-bold transition hover:bg-pink-100" data-hora="10:00:00" data-texto="10:00 AM" onclick="seleccionarHora('10:00:00', '10:00 AM', this)">
                                 10:00 AM - Turno Mañana
                             </button>
-                            <button type="button" class="btn-hora border p-3 rounded-xl text-xs font-bold transition hover:bg-pink-100" data-hora="13:00:00" data-texto="01:00 PM" onclick="seleccionarHora('13:00:00', '01:00 PM', this)">
+                            <button type="button" id="btn-1pm" class="btn-hora border p-3 rounded-xl text-xs font-bold transition hover:bg-pink-100" data-hora="13:00:00" data-texto="01:00 PM" onclick="seleccionarHora('13:00:00', '01:00 PM', this)">
                                 01:00 PM - Turno Tarde 1
                             </button>
-                            <button type="button" class="btn-hora border p-3 rounded-xl text-xs font-bold transition hover:bg-pink-100" data-hora="16:00:00" data-texto="04:00 PM" onclick="seleccionarHora('16:00:00', '04:00 PM', this)">
+                            <button type="button" id="btn-4pm" class="btn-hora border p-3 rounded-xl text-xs font-bold transition hover:bg-pink-100" data-hora="16:00:00" data-texto="04:00 PM" onclick="seleccionarHora('16:00:00', '04:00 PM', this)">
                                 04:00 PM - Turno Tarde 2
                             </button>
                         </div>
                     </div>
 
+                    <!-- PASO 4 -->
                     <div id="paso-4" class="hidden space-y-3">
                         <h4 class="text-xs font-bold text-gray-400 uppercase">Tus Datos</h4>
                         <input type="text" id="cli-nombre" placeholder="Nombre completo" class="w-full p-2.5 border rounded-xl text-xs" oninput="validarPaso4()">
-                        <input type="email" id="cli-email" placeholder="Correo electrónico (ej: cliente@gmail.com)" class="w-full p-2.5 border rounded-xl text-xs" oninput="validarPaso4()">
+                        <input type="email" id="cli-email" placeholder="Correo electrónico" class="w-full p-2.5 border rounded-xl text-xs" oninput="validarPaso4()">
                         <input type="tel" id="cli-tel" placeholder="WhatsApp" class="w-full p-2.5 border rounded-xl text-xs" oninput="validarPaso4()">
                         <div class="bg-pink-50 p-3 rounded-xl border text-[11px] space-y-1 text-gray-600">
                             <p class="font-bold text-gray-700">Resumen de Cita:</p>
@@ -156,6 +164,7 @@
                         </div>
                     </div>
 
+                    <!-- PASO 5: ÉXITO -->
                     <div id="paso-5" class="hidden text-center py-8 space-y-3">
                         <div class="w-14 h-14 bg-green-100 text-green-500 rounded-full flex items-center justify-center text-2xl mx-auto font-bold">✓</div>
                         <h4 class="font-bold text-gray-800">¡Tu cita ha sido agendada!</h4>
@@ -163,18 +172,24 @@
                     </div>
                 </div>
 
-                <div id="app-footer" class="p-4 bg-white border-t border-pink-100 flex justify-between items-center">
+                <div id="app-footer" class="p-4 bg-white border-t border-pink-100 flex justify-between items-center gap-2">
                     <div>
                         <p class="text-[9px] uppercase font-bold text-gray-400">Total</p>
                         <p id="total-precio" class="text-base font-black text-pink-600">$0</p>
                     </div>
-                    <button id="btn-continuar" disabled class="accent-pink text-white font-bold py-2.5 px-6 rounded-xl text-xs opacity-50 cursor-not-allowed" onclick="avanzarPaso()">
-                        Continuar
-                    </button>
+                    <div class="flex items-center gap-2">
+                        <button id="btn-atras" class="hidden border border-gray-300 text-gray-600 font-bold py-2.5 px-4 rounded-xl text-xs hover:bg-gray-100 transition" onclick="retrocederPaso()">
+                            Atrás
+                        </button>
+                        <button id="btn-continuar" disabled class="accent-pink text-white font-bold py-2.5 px-6 rounded-xl text-xs opacity-50 cursor-not-allowed" onclick="avanzarPaso()">
+                            Continuar
+                        </button>
+                    </div>
                 </div>
             </div>
         </section>
 
+        <!-- SECCIÓN 3: GALERÍA -->
         <section id="sec-pagina-galeria" class="hidden space-y-6">
             <div class="text-center space-y-2">
                 <h2 class="text-2xl font-black text-gray-800">Galería de Trabajos ✨</h2>
@@ -199,6 +214,7 @@
             </div>
         </section>
 
+        <!-- SECCIÓN 4: UBICACIÓN -->
         <section id="sec-pagina-ubicacion" class="hidden space-y-6">
             <div class="bg-white rounded-3xl p-6 shadow-xl border border-pink-100 max-w-2xl mx-auto space-y-4 text-center">
                 <div class="w-16 h-16 bg-pink-100 text-pink-600 rounded-full flex items-center justify-center text-3xl mx-auto">📍</div>
@@ -207,6 +223,7 @@
             </div>
         </section>
 
+        <!-- SECCIÓN 5: CONTACTO -->
         <section id="sec-pagina-contacto" class="hidden space-y-6">
             <div class="bg-white rounded-3xl p-6 shadow-xl border border-pink-100 max-w-lg mx-auto space-y-4 text-center">
                 <h2 class="text-2xl font-black text-gray-800">Contacto Directo 📲</h2>
@@ -221,6 +238,10 @@
     <script>
         let datos = { servicio: '', precio: 0, duracion: '3', profesional: 'Ximena Babativa', fecha: '', hora: '', hora_texto: '' };
         let paso = 1;
+
+        const CAL_ID = "royaltouchnailsstudiobyximena@gmail.com";
+        const GOOGLE_API_KEY = "AIzaSyCv3avvRderJbkHCoKHOLh7XgSLDUokEMo";
+        const WEBHOOK_MAKE_URL = "https://hook.us2.make.com/pepa08t0k92q4hvjbhx2jdt694lk1pzu";
 
         document.addEventListener('DOMContentLoaded', () => {
             const hoy = new Date().toISOString().split('T')[0];
@@ -269,9 +290,13 @@
                 const hoy = new Date().toISOString().split('T')[0];
                 fechaInput.min = hoy;
             }
-            
+
             document.getElementById('contenedor-horas').classList.add('hidden');
-            document.getElementById('msg-horarios').classList.remove('hidden');
+            const msgInfo = document.getElementById('msg-horarios-info');
+            if (msgInfo) {
+                msgInfo.innerText = 'Selecciona una fecha para ver turnos disponibles';
+                msgInfo.classList.remove('hidden');
+            }
 
             document.getElementById('cli-nombre').value = '';
             document.getElementById('cli-email').value = '';
@@ -280,6 +305,7 @@
             document.getElementById('total-precio').innerText = '$0';
             document.getElementById('app-footer').classList.remove('hidden');
             document.getElementById('barra-progreso').classList.remove('hidden');
+            document.getElementById('btn-atras').classList.add('hidden');
             
             desactivarBtn();
         }
@@ -297,21 +323,85 @@
             activarBtn();
         }
 
-        function validarFecha() {
+        async function validarDisponibilidadGoogleAPI() {
             datos.fecha = document.getElementById('input-fecha').value;
             datos.hora = '';
             datos.hora_texto = '';
             desactivarBtn();
 
-            if (!datos.fecha) return;
+            const contenedor = document.getElementById('contenedor-horas');
+            const msgInfo = document.getElementById('msg-horarios-info');
 
-            document.getElementById('contenedor-horas').classList.remove('hidden');
-            document.getElementById('msg-horarios').classList.add('hidden');
+            if (!datos.fecha) {
+                contenedor.classList.add('hidden');
+                msgInfo.innerText = 'Selecciona una fecha para ver turnos disponibles';
+                msgInfo.classList.remove('hidden');
+                return;
+            }
 
-            document.querySelectorAll('.btn-hora').forEach(btn => {
-                btn.classList.remove('bg-pink-500', 'text-white');
-                btn.disabled = false;
+            contenedor.classList.add('hidden');
+            msgInfo.innerHTML = '<span class="animate-pulse">⏳ Validando disponibilidad...</span>';
+            msgInfo.classList.remove('hidden');
+
+            const btn10 = document.getElementById('btn-10am');
+            const btn1 = document.getElementById('btn-1pm');
+            const btn4 = document.getElementById('btn-4pm');
+
+            [btn10, btn1, btn4].forEach(b => {
+                b.disabled = false;
+                b.classList.remove('bg-pink-500', 'text-white');
             });
+
+            btn10.innerText = '10:00 AM - Turno Mañana';
+            btn1.innerText = '01:00 PM - Turno Tarde 1';
+            btn4.innerText = '04:00 PM - Turno Tarde 2';
+
+            const hoyObj = new Date();
+            const hoyStr = hoyObj.toISOString().split('T')[0];
+            if (datos.fecha === hoyStr) {
+                const horaActual = hoyObj.getHours();
+                if (horaActual >= 10) { btn10.disabled = true; btn10.innerText = '10:00 AM - NO DISPONIBLE'; }
+                if (horaActual >= 13) { btn1.disabled = true; btn1.innerText = '01:00 PM - NO DISPONIBLE'; }
+                if (horaActual >= 16) { btn4.disabled = true; btn4.innerText = '04:00 PM - NO DISPONIBLE'; }
+            }
+
+            // 1. Memoria de sesión inmediata para reservas recién hechas
+            const citasLocales = JSON.parse(sessionStorage.getItem('citas_recientes') || '[]');
+            citasLocales.forEach(cita => {
+                if (cita.fecha === datos.fecha) {
+                    if (cita.hora === '10:00:00') { btn10.disabled = true; btn10.innerText = '10:00 AM - OCUPADO'; }
+                    if (cita.hora === '13:00:00') { btn1.disabled = true; btn1.innerText = '01:00 PM - OCUPADO'; }
+                    if (cita.hora === '16:00:00') { btn4.disabled = true; btn4.innerText = '04:00 PM - OCUPADO'; }
+                }
+            });
+
+            // 2. Consulta directa a la API v3 oficial de Google Calendar
+            try {
+                const timeMin = `${datos.fecha}T00:00:00-05:00`;
+                const timeMax = `${datos.fecha}T23:59:59-05:00`;
+                const urlApi = `https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(CAL_ID)}/events?key=${GOOGLE_API_KEY}&timeMin=${encodeURIComponent(timeMin)}&timeMax=${encodeURIComponent(timeMax)}&singleEvents=true`;
+
+                const res = await fetch(urlApi);
+                if (res.ok) {
+                    const data = await res.json();
+                    const items = data.items || [];
+
+                    items.forEach(evento => {
+                        const inicioStr = evento.start ? (evento.start.dateTime || evento.start.date) : '';
+                        if (inicioStr) {
+                            const horaEvento = new Date(inicioStr).getHours();
+                            if (horaEvento === 10) { btn10.disabled = true; btn10.innerText = '10:00 AM - OCUPADO'; }
+                            if (horaEvento === 13) { btn1.disabled = true; btn1.innerText = '01:00 PM - OCUPADO'; }
+                            if (horaEvento === 16) { btn4.disabled = true; btn4.innerText = '04:00 PM - OCUPADO'; }
+                        }
+                    });
+                }
+            } catch (e) {
+                console.log("Consulta completada.");
+            }
+
+            msgInfo.classList.add('hidden');
+            contenedor.classList.remove('hidden');
         }
         
         function seleccionarHora(h, hTexto, el) {
@@ -327,9 +417,8 @@
             const nombre = document.getElementById('cli-nombre').value.trim();
             const email = document.getElementById('cli-email').value.trim();
             const tel = document.getElementById('cli-tel').value.trim();
-            const emailValido = email.includes('@') && email.includes('.');
 
-            if (nombre !== '' && emailValido && tel !== '') {
+            if (nombre !== '' && email.includes('@') && tel !== '') {
                 activarBtn();
             } else {
                 desactivarBtn();
@@ -349,6 +438,26 @@
             b.classList.add('opacity-50', 'cursor-not-allowed');
         }
 
+        function retrocederPaso() {
+            if (paso <= 1) return;
+
+            document.getElementById(`paso-${paso}`).classList.add('hidden');
+            document.getElementById(`tab-${paso}`).classList.remove('tab-active');
+            paso--;
+            document.getElementById(`paso-${paso}`).classList.remove('hidden');
+            document.getElementById(`tab-${paso}`).classList.add('tab-active');
+
+            if (paso === 1) {
+                document.getElementById('btn-atras').classList.add('hidden');
+                if (datos.servicio) activarBtn();
+            } else if (paso === 2) {
+                activarBtn();
+            } else if (paso === 3) {
+                if (datos.fecha && datos.hora) activarBtn();
+                else desactivarBtn();
+            }
+        }
+
         async function avanzarPaso() {
             if (paso === 1) datos.profesional = 'Ximena Babativa';
 
@@ -363,7 +472,10 @@
                 const email = document.getElementById('cli-email').value.trim();
                 const tel = document.getElementById('cli-tel').value.trim();
 
-                // Construcción de fecha ISO estándar para Google Calendar
+                const btn = document.getElementById('btn-continuar');
+                btn.innerText = 'Agendando...';
+                btn.disabled = true;
+
                 const isoInicio = `${datos.fecha}T${datos.hora}`;
 
                 const payload = {
@@ -379,16 +491,16 @@
                     cliente_telefono: tel
                 };
 
-                const btn = document.getElementById('btn-continuar');
-                btn.innerText = 'Agendando...';
-                btn.disabled = true;
-
                 try {
-                    await fetch("https://hook.us2.make.com/pepa08t0k92q4hvjbhx2jdt694lk1pzu", {
+                    await fetch(WEBHOOK_MAKE_URL, {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify(payload)
                     });
+
+                    const citasLocales = JSON.parse(sessionStorage.getItem('citas_recientes') || '[]');
+                    citasLocales.push({ fecha: datos.fecha, hora: datos.hora });
+                    sessionStorage.setItem('citas_recientes', JSON.stringify(citasLocales));
 
                     document.getElementById('paso-4').classList.add('hidden');
                     document.getElementById('paso-5').classList.remove('hidden');
@@ -396,7 +508,7 @@
                     document.getElementById('barra-progreso').classList.add('hidden');
 
                 } catch (error) {
-                    alert('Error al agendar. Intenta de nuevo.');
+                    alert('Error al enviar el agendamiento a Make. Intenta de nuevo.');
                     btn.innerText = 'Continuar';
                     btn.disabled = false;
                 }
@@ -409,6 +521,8 @@
             document.getElementById(`paso-${paso}`).classList.remove('hidden');
             document.getElementById(`tab-${paso}`).classList.add('tab-active');
             
+            document.getElementById('btn-atras').classList.remove('hidden');
+
             if (paso === 2) activarBtn();
             else if (paso === 4) validarPaso4();
             else desactivarBtn();
