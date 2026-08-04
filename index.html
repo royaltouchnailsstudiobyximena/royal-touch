@@ -241,17 +241,6 @@
             if (inputFecha) inputFecha.min = hoy;
         });
 
-        function obtenerCitasReservadas() {
-            return JSON.parse(localStorage.getItem('citas_reservadas') || '{}');
-        }
-
-        function guardarCitaLocal(fecha, hora) {
-            const reservas = obtenerCitasReservadas();
-            if (!reservas[fecha]) reservas[fecha] = [];
-            reservas[fecha].push(hora);
-            localStorage.setItem('citas_reservadas', JSON.stringify(reservas));
-        }
-
         function navegarA(seccion) {
             const secciones = ['inicio', 'agendar', 'galeria', 'ubicacion', 'contacto'];
             secciones.forEach(sec => {
@@ -331,21 +320,13 @@
             document.getElementById('contenedor-horas').classList.remove('hidden');
             document.getElementById('msg-horarios').classList.add('hidden');
 
-            const reservas = obtenerCitasReservadas();
-            const horasOcupadas = reservas[datos.fecha] || [];
-
             document.querySelectorAll('.btn-hora').forEach(btn => {
                 btn.classList.remove('bg-pink-500', 'text-white');
+                btn.disabled = false;
                 const horaBtn = btn.getAttribute('data-hora');
-                if (horasOcupadas.includes(horaBtn)) {
-                    btn.disabled = true;
-                    btn.innerText = `${horaBtn} - Ocupado`;
-                } else {
-                    btn.disabled = false;
-                    if (horaBtn === '10:00 AM') btn.innerText = '10:00 AM - Turno Mañana';
-                    if (horaBtn === '01:00 PM') btn.innerText = '01:00 PM - Turno Tarde 1';
-                    if (horaBtn === '04:00 PM') btn.innerText = '04:00 PM - Turno Tarde 2';
-                }
+                if (horaBtn === '10:00 AM') btn.innerText = '10:00 AM - Turno Mañana';
+                if (horaBtn === '01:00 PM') btn.innerText = '01:00 PM - Turno Tarde 1';
+                if (horaBtn === '04:00 PM') btn.innerText = '04:00 PM - Turno Tarde 2';
             });
         }
         
@@ -414,11 +395,8 @@
                 try {
                     await fetch("https://hook.us2.make.com/pepa08t0k92q4hvjbhx2jdt694lk1pzu", {
                         method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify(payload)
                     });
-
-                    guardarCitaLocal(datos.fecha, datos.hora);
 
                     document.getElementById('paso-4').classList.add('hidden');
                     document.getElementById('paso-5').classList.remove('hidden');
