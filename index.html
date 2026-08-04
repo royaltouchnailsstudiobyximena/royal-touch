@@ -131,13 +131,13 @@
                         <p id="msg-horarios" class="text-[11px] text-gray-400 text-center pt-1">Selecciona una fecha para ver turnos disponibles</p>
                         
                         <div id="contenedor-horas" class="grid grid-cols-1 gap-2 pt-1 hidden">
-                            <button type="button" class="btn-hora border p-3 rounded-xl text-xs font-bold transition hover:bg-pink-100" data-hora="10:00 AM" onclick="seleccionarHora('10:00 AM', this)">
+                            <button type="button" class="btn-hora border p-3 rounded-xl text-xs font-bold transition hover:bg-pink-100" data-hora="10:00:00" data-texto="10:00 AM" onclick="seleccionarHora('10:00:00', '10:00 AM', this)">
                                 10:00 AM - Turno Mañana
                             </button>
-                            <button type="button" class="btn-hora border p-3 rounded-xl text-xs font-bold transition hover:bg-pink-100" data-hora="01:00 PM" onclick="seleccionarHora('01:00 PM', this)">
+                            <button type="button" class="btn-hora border p-3 rounded-xl text-xs font-bold transition hover:bg-pink-100" data-hora="13:00:00" data-texto="01:00 PM" onclick="seleccionarHora('13:00:00', '01:00 PM', this)">
                                 01:00 PM - Turno Tarde 1
                             </button>
-                            <button type="button" class="btn-hora border p-3 rounded-xl text-xs font-bold transition hover:bg-pink-100" data-hora="04:00 PM" onclick="seleccionarHora('04:00 PM', this)">
+                            <button type="button" class="btn-hora border p-3 rounded-xl text-xs font-bold transition hover:bg-pink-100" data-hora="16:00:00" data-texto="04:00 PM" onclick="seleccionarHora('16:00:00', '04:00 PM', this)">
                                 04:00 PM - Turno Tarde 2
                             </button>
                         </div>
@@ -146,7 +146,7 @@
                     <div id="paso-4" class="hidden space-y-3">
                         <h4 class="text-xs font-bold text-gray-400 uppercase">Tus Datos</h4>
                         <input type="text" id="cli-nombre" placeholder="Nombre completo" class="w-full p-2.5 border rounded-xl text-xs" oninput="validarPaso4()">
-                        <input type="email" id="cli-email" placeholder="Correo electrónico" class="w-full p-2.5 border rounded-xl text-xs" oninput="validarPaso4()">
+                        <input type="email" id="cli-email" placeholder="Correo electrónico (ej: cliente@gmail.com)" class="w-full p-2.5 border rounded-xl text-xs" oninput="validarPaso4()">
                         <input type="tel" id="cli-tel" placeholder="WhatsApp" class="w-full p-2.5 border rounded-xl text-xs" oninput="validarPaso4()">
                         <div class="bg-pink-50 p-3 rounded-xl border text-[11px] space-y-1 text-gray-600">
                             <p class="font-bold text-gray-700">Resumen de Cita:</p>
@@ -219,7 +219,7 @@
     </main>
 
     <script>
-        let datos = { servicio: '', precio: 0, duracion: '3', profesional: 'Ximena Babativa', fecha: '', hora: '' };
+        let datos = { servicio: '', precio: 0, duracion: '3', profesional: 'Ximena Babativa', fecha: '', hora: '', hora_texto: '' };
         let paso = 1;
 
         document.addEventListener('DOMContentLoaded', () => {
@@ -245,7 +245,7 @@
         }
 
         function reiniciarReserva() {
-            datos = { servicio: '', precio: 0, duracion: '3', profesional: 'Ximena Babativa', fecha: '', hora: '' };
+            datos = { servicio: '', precio: 0, duracion: '3', profesional: 'Ximena Babativa', fecha: '', hora: '', hora_texto: '' };
             paso = 1;
 
             for (let i = 1; i <= 5; i++) {
@@ -300,6 +300,7 @@
         function validarFecha() {
             datos.fecha = document.getElementById('input-fecha').value;
             datos.hora = '';
+            datos.hora_texto = '';
             desactivarBtn();
 
             if (!datos.fecha) return;
@@ -310,16 +311,13 @@
             document.querySelectorAll('.btn-hora').forEach(btn => {
                 btn.classList.remove('bg-pink-500', 'text-white');
                 btn.disabled = false;
-                const horaBtn = btn.getAttribute('data-hora');
-                if (horaBtn === '10:00 AM') btn.innerText = '10:00 AM - Turno Mañana';
-                if (horaBtn === '01:00 PM') btn.innerText = '01:00 PM - Turno Tarde 1';
-                if (horaBtn === '04:00 PM') btn.innerText = '04:00 PM - Turno Tarde 2';
             });
         }
         
-        function seleccionarHora(h, el) {
+        function seleccionarHora(h, hTexto, el) {
             if (el.disabled) return;
             datos.hora = h;
+            datos.hora_texto = hTexto;
             document.querySelectorAll('.btn-hora').forEach(x => x.classList.remove('bg-pink-500', 'text-white'));
             el.classList.add('bg-pink-500', 'text-white');
             if (datos.fecha && datos.hora) activarBtn();
@@ -329,7 +327,9 @@
             const nombre = document.getElementById('cli-nombre').value.trim();
             const email = document.getElementById('cli-email').value.trim();
             const tel = document.getElementById('cli-tel').value.trim();
-            if (nombre !== '' && email !== '' && tel !== '') {
+            const emailValido = email.includes('@') && email.includes('.');
+
+            if (nombre !== '' && emailValido && tel !== '') {
                 activarBtn();
             } else {
                 desactivarBtn();
@@ -355,7 +355,7 @@
             if (paso === 3) {
                 document.getElementById('r-servicio').innerText = datos.servicio;
                 document.getElementById('r-profesional').innerText = datos.profesional;
-                document.getElementById('r-fecha').innerText = `${datos.fecha} ${datos.hora}`;
+                document.getElementById('r-fecha').innerText = `${datos.fecha} ${datos.hora_texto}`;
             }
 
             if (paso === 4) {
@@ -363,13 +363,17 @@
                 const email = document.getElementById('cli-email').value.trim();
                 const tel = document.getElementById('cli-tel').value.trim();
 
+                // Construcción de fecha ISO estándar para Google Calendar
+                const isoInicio = `${datos.fecha}T${datos.hora}`;
+
                 const payload = {
                     servicio: datos.servicio,
                     precio: datos.precio,
                     duracion: "3",
                     profesional: "Ximena Babativa",
                     fecha: datos.fecha,
-                    hora: datos.hora,
+                    hora: datos.hora_texto,
+                    inicio_iso: isoInicio,
                     cliente_nombre: nombre,
                     cliente_email: email,
                     cliente_telefono: tel
@@ -382,6 +386,7 @@
                 try {
                     await fetch("https://hook.us2.make.com/pepa08t0k92q4hvjbhx2jdt694lk1pzu", {
                         method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify(payload)
                     });
 
