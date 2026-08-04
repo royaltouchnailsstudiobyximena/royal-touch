@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Royal Touch | Nails Studio by Ximena</title>
+    <!-- Tailwind CSS -->
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <style>
         .pink-gradient { background: linear-gradient(135deg, #FFF0F5 0%, #FFE4E1 100%); }
@@ -11,10 +12,12 @@
         .accent-pink:hover { background-color: #DB2777; }
         .tab-active { border-bottom: 3px solid #EC4899; color: #EC4899; font-weight: bold; }
         .nav-active { color: #EC4899; font-weight: bold; border-bottom: 2px solid #EC4899; }
+        button:disabled { opacity: 0.4; cursor: not-allowed; background-color: #f3f4f6; color: #9ca3af; border-color: #e5e7eb; }
     </style>
 </head>
 <body class="pink-gradient min-h-screen flex flex-col font-sans text-gray-800 pb-16 md:pb-0">
 
+    <!-- BARRA DE NAVEGACIÓN SUPERIOR -->
     <header class="bg-white/90 backdrop-blur-md shadow-sm sticky top-0 z-50 border-b border-pink-100">
         <div class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center">
             <div class="flex items-center gap-3 cursor-pointer" onclick="navegarA('inicio')">
@@ -39,14 +42,16 @@
         </div>
     </header>
 
+    <!-- CONTENEDOR PRINCIPAL -->
     <main class="flex-1 max-w-6xl w-full mx-auto p-4 md:p-6">
 
+        <!-- SECCIÓN 1: INICIO -->
         <section id="sec-pagina-inicio" class="space-y-8 animate-fade-in">
             <div class="bg-white rounded-3xl p-6 md:p-12 shadow-xl border border-pink-100 flex flex-col md:flex-row items-center justify-between gap-8">
                 <div class="space-y-4 text-center md:text-left md:w-1/2">
                     <span class="bg-pink-100 text-pink-600 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Tu espacio de belleza real</span>
                     <h2 class="text-3xl md:text-5xl font-black text-gray-800 leading-tight">Uñas Mágicas con el toque Royal ✨</h2>
-                    <p class="text-gray-500 text-sm md:text-base">Especialista en manicura rusa, baño en acrílico, poligel y Nail Art personalizado por <strong>Ximena Babativa</strong>. Reserva tu espacio en minutos.</p>
+                    <p class="text-gray-500 text-sm md:text-base">Especialista en manicura rusa, baño en acrílico, poligel y Nail Art personalizado por <strong>Ximena Babativa</strong>.</p>
                     <div class="pt-2 flex flex-col sm:flex-row gap-3 justify-center md:justify-start">
                         <button onclick="navegarA('agendar')" class="accent-pink text-white font-bold py-3 px-8 rounded-2xl shadow-lg transition transform hover:-translate-y-0.5">
                             Agendar Cita Online
@@ -62,28 +67,11 @@
                     </div>
                 </div>
             </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div class="bg-white p-6 rounded-2xl shadow-md border border-pink-100 text-center space-y-2">
-                    <div class="text-3xl">💖</div>
-                    <h3 class="font-bold text-gray-800">Atención Exclusiva</h3>
-                    <p class="text-xs text-gray-500">Atención 1 a 1 por Ximena Babativa con acabados impecables.</p>
-                </div>
-                <div class="bg-white p-6 rounded-2xl shadow-md border border-pink-100 text-center space-y-2">
-                    <div class="text-3xl">⭐</div>
-                    <h3 class="font-bold text-gray-800">Calidad Premium</h3>
-                    <p class="text-xs text-gray-500">Utilizamos productos de alta gama y técnicas de larga duración.</p>
-                </div>
-                <div class="bg-white p-6 rounded-2xl shadow-md border border-pink-100 text-center space-y-2">
-                    <div class="text-3xl">👑</div>
-                    <h3 class="font-bold text-gray-800">Reserva 24/7</h3>
-                    <p class="text-xs text-gray-500">Agenda tu cita en línea en cualquier momento sin esperas.</p>
-                </div>
-            </div>
         </section>
 
+        <!-- SECCIÓN 2: AGENDAMIENTO -->
         <section id="sec-pagina-agendar" class="hidden flex justify-center">
-            <div class="w-full sm:max-w-md bg-white min-h-[650px] rounded-3xl shadow-2xl flex flex-col justify-between overflow-hidden relative border border-pink-100">
+            <div class="w-full sm:max-w-md bg-white min-h-[600px] rounded-3xl shadow-2xl flex flex-col justify-between overflow-hidden relative border border-pink-100">
                 <div class="p-4 bg-white border-b border-pink-100 flex flex-col items-center">
                     <img src="https://lh3.googleusercontent.com/d/1aeBUzvBgnYoDb4PypgFL97AEeyvO5hnd" alt="Logo Agendador" class="w-12 h-12 object-cover rounded-full mb-1 border border-pink-200">
                     <h3 class="text-xs font-black text-pink-600 uppercase tracking-widest">Reserva Tu Cita</h3>
@@ -98,10 +86,11 @@
                 </div>
 
                 <div class="flex-1 p-4 overflow-y-auto">
+                    <!-- PASO 1 -->
                     <div id="paso-1" class="space-y-3">
                         <h4 class="text-xs font-bold text-gray-400 uppercase">Servicios</h4>
                         <div class="space-y-2">
-                            <div class="card-servicio border rounded-2xl p-3 flex justify-between items-center bg-pink-50/20 cursor-pointer hover:border-pink-300" onclick="seleccionarServicio('Baño en acrílico o poligel', 90000, '2h 50min', this)">
+                            <div class="card-servicio border rounded-2xl p-3 flex justify-between items-center bg-pink-50/20 cursor-pointer hover:border-pink-300" onclick="seleccionarServicio('Baño en acrílico o poligel', 90000, '3', this)">
                                 <div>
                                     <h5 class="font-bold text-xs text-gray-800">Baño en acrílico o poligel</h5>
                                     <p class="text-[10px] text-gray-400">Protege tu uña natural.</p>
@@ -109,7 +98,7 @@
                                 </div>
                                 <span class="bg-pink-100 text-pink-600 text-xs font-bold px-2 py-1 rounded-lg">+</span>
                             </div>
-                            <div class="card-servicio border rounded-2xl p-3 flex justify-between items-center bg-pink-50/20 cursor-pointer hover:border-pink-300" onclick="seleccionarServicio('Montura poligel', 130000, '2h 40min', this)">
+                            <div class="card-servicio border rounded-2xl p-3 flex justify-between items-center bg-pink-50/20 cursor-pointer hover:border-pink-300" onclick="seleccionarServicio('Montura poligel', 130000, '3', this)">
                                 <div>
                                     <h5 class="font-bold text-xs text-gray-800">Montura poligel</h5>
                                     <p class="text-[10px] text-gray-400">Alargamiento de uña natural.</p>
@@ -117,7 +106,7 @@
                                 </div>
                                 <span class="bg-pink-100 text-pink-600 text-xs font-bold px-2 py-1 rounded-lg">+</span>
                             </div>
-                            <div class="card-servicio border rounded-2xl p-3 flex justify-between items-center bg-pink-50/20 cursor-pointer hover:border-pink-300" onclick="seleccionarServicio('Semipermanente', 50000, '1h 30min', this)">
+                            <div class="card-servicio border rounded-2xl p-3 flex justify-between items-center bg-pink-50/20 cursor-pointer hover:border-pink-300" onclick="seleccionarServicio('Semipermanente', 50000, '3', this)">
                                 <div>
                                     <h5 class="font-bold text-xs text-gray-800">Semipermanente</h5>
                                     <p class="text-[10px] text-gray-400">Esmaltado de larga duración.</p>
@@ -128,6 +117,7 @@
                         </div>
                     </div>
 
+                    <!-- PASO 2 -->
                     <div id="paso-2" class="hidden space-y-3">
                         <h4 class="text-xs font-bold text-gray-400 uppercase">Especialista Asignada</h4>
                         <div class="flex justify-center">
@@ -136,35 +126,46 @@
                                     <img src="https://lh3.googleusercontent.com/d/1aeBUzvBgnYoDb4PypgFL97AEeyvO5hnd" alt="Ximena" class="w-full h-full object-cover">
                                 </div>
                                 <p class="font-bold text-sm text-gray-800">Ximena Babativa</p>
-                                <p class="text-xs text-pink-600 font-medium">Especialista Principal & Master Nail Art</p>
+                                <p class="text-xs text-pink-600 font-medium">Master Nail Art</p>
                             </div>
                         </div>
                     </div>
 
+                    <!-- PASO 3: FECHA Y HORA (DESDE 10:00 AM CADA 3 HORAS) -->
                     <div id="paso-3" class="hidden space-y-3">
                         <h4 class="text-xs font-bold text-gray-400 uppercase">Fecha y Hora</h4>
                         <input type="date" id="input-fecha" class="w-full p-2.5 border rounded-xl text-xs" onchange="validarFecha()">
-                        <div class="grid grid-cols-2 gap-2 pt-1">
-                            <button class="btn-hora border p-2 rounded-xl text-xs font-bold hover:bg-pink-100" onclick="seleccionarHora('12:00 PM', this)">12:00 PM</button>
-                            <button class="btn-hora border p-2 rounded-xl text-xs font-bold hover:bg-pink-100" onclick="seleccionarHora('01:00 PM', this)">01:00 PM</button>
-                            <button class="btn-hora border p-2 rounded-xl text-xs font-bold hover:bg-pink-100" onclick="seleccionarHora('02:00 PM', this)">02:00 PM</button>
-                            <button class="btn-hora border p-2 rounded-xl text-xs font-bold hover:bg-pink-100" onclick="seleccionarHora('03:00 PM', this)">03:00 PM</button>
+                        
+                        <p id="msg-horarios" class="text-[11px] text-gray-400 text-center pt-1">Selecciona una fecha para ver turnos disponibles</p>
+                        
+                        <div id="contenedor-horas" class="grid grid-cols-1 gap-2 pt-1 hidden">
+                            <button type="button" class="btn-hora border p-3 rounded-xl text-xs font-bold transition hover:bg-pink-100" data-hora="10:00 AM" onclick="seleccionarHora('10:00 AM', this)">
+                                10:00 AM - Turno Mañana
+                            </button>
+                            <button type="button" class="btn-hora border p-3 rounded-xl text-xs font-bold transition hover:bg-pink-100" data-hora="01:00 PM" onclick="seleccionarHora('01:00 PM', this)">
+                                01:00 PM - Turno Tarde 1
+                            </button>
+                            <button type="button" class="btn-hora border p-3 rounded-xl text-xs font-bold transition hover:bg-pink-100" data-hora="04:00 PM" onclick="seleccionarHora('04:00 PM', this)">
+                                04:00 PM - Turno Tarde 2
+                            </button>
                         </div>
                     </div>
 
+                    <!-- PASO 4 -->
                     <div id="paso-4" class="hidden space-y-3">
                         <h4 class="text-xs font-bold text-gray-400 uppercase">Tus Datos</h4>
                         <input type="text" id="cli-nombre" placeholder="Nombre completo" class="w-full p-2.5 border rounded-xl text-xs" oninput="validarPaso4()">
                         <input type="email" id="cli-email" placeholder="Correo electrónico" class="w-full p-2.5 border rounded-xl text-xs" oninput="validarPaso4()">
                         <input type="tel" id="cli-tel" placeholder="WhatsApp" class="w-full p-2.5 border rounded-xl text-xs" oninput="validarPaso4()">
                         <div class="bg-pink-50 p-3 rounded-xl border text-[11px] space-y-1 text-gray-600">
-                            <p class="font-bold text-gray-700">Resumen:</p>
+                            <p class="font-bold text-gray-700">Resumen de Cita:</p>
                             <p>✨ Servicio: <span id="r-servicio">-</span></p>
                             <p>👑 Especialista: <span id="r-profesional">-</span></p>
                             <p>📅 Fecha: <span id="r-fecha">-</span></p>
                         </div>
                     </div>
 
+                    <!-- PASO 5: ÉXITO -->
                     <div id="paso-5" class="hidden text-center py-8 space-y-3">
                         <div class="w-14 h-14 bg-green-100 text-green-500 rounded-full flex items-center justify-center text-2xl mx-auto font-bold">✓</div>
                         <h4 class="font-bold text-gray-800">¡Tu cita ha sido agendada!</h4>
@@ -184,10 +185,10 @@
             </div>
         </section>
 
+        <!-- SECCIÓN 3: GALERÍA -->
         <section id="sec-pagina-galeria" class="hidden space-y-6">
             <div class="text-center space-y-2">
-                <h2 class="text-2xl md:text-3xl font-black text-gray-800">Galería de Trabajos ✨</h2>
-                <p class="text-xs md:text-sm text-gray-500">Diseños reales creados por Ximena Babativa.</p>
+                <h2 class="text-2xl font-black text-gray-800">Galería de Trabajos ✨</h2>
             </div>
             <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
                 <div class="bg-white p-2 rounded-2xl shadow border border-pink-100 text-center space-y-2">
@@ -209,55 +210,47 @@
             </div>
         </section>
 
+        <!-- SECCIÓN 4: UBICACIÓN -->
         <section id="sec-pagina-ubicacion" class="hidden space-y-6">
-            <div class="bg-white rounded-3xl p-6 md:p-8 shadow-xl border border-pink-100 max-w-2xl mx-auto space-y-4 text-center">
+            <div class="bg-white rounded-3xl p-6 shadow-xl border border-pink-100 max-w-2xl mx-auto space-y-4 text-center">
                 <div class="w-16 h-16 bg-pink-100 text-pink-600 rounded-full flex items-center justify-center text-3xl mx-auto">📍</div>
                 <h2 class="text-2xl font-black text-gray-800">Visita el Studio</h2>
                 <p class="text-sm text-gray-600">Royal Touch | Nails Studio<br><span class="font-bold text-pink-600">Cra 100 #148-78</span></p>
-                <div class="w-full h-48 bg-gray-100 rounded-2xl flex items-center justify-center text-gray-400 text-xs border">
-                    [ Ubicación Google Maps ]
-                </div>
-                <p class="text-xs text-gray-400">Atención personalizada exclusivamente bajo cita previa.</p>
             </div>
         </section>
 
+        <!-- SECCIÓN 5: CONTACTO -->
         <section id="sec-pagina-contacto" class="hidden space-y-6">
-            <div class="bg-white rounded-3xl p-6 md:p-8 shadow-xl border border-pink-100 max-w-lg mx-auto space-y-4">
-                <h2 class="text-2xl font-black text-gray-800 text-center">Contacto Directo 📲</h2>
-                <div class="space-y-3 text-sm">
-                    <a href="https://wa.me/573000000000" target="_blank" class="flex items-center gap-3 p-3 bg-green-50 border border-green-200 rounded-2xl text-green-700 font-bold hover:bg-green-100 transition">
-                        <span class="text-xl">💬</span> WhatsApp de Ximena
-                    </a>
-                    <a href="https://instagram.com" target="_blank" class="flex items-center gap-3 p-3 bg-pink-50 border border-pink-200 rounded-2xl text-pink-700 font-bold hover:bg-pink-100 transition">
-                        <span class="text-xl">📸</span> @RoyalTouch_Studio
-                    </a>
-                </div>
+            <div class="bg-white rounded-3xl p-6 shadow-xl border border-pink-100 max-w-lg mx-auto space-y-4 text-center">
+                <h2 class="text-2xl font-black text-gray-800">Contacto Directo 📲</h2>
+                <a href="https://wa.me/573000000000" target="_blank" class="block p-3 bg-green-50 border border-green-200 rounded-2xl text-green-700 font-bold">
+                    💬 WhatsApp de Ximena
+                </a>
             </div>
         </section>
 
     </main>
 
-    <nav class="md:hidden fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-md border-t border-pink-100 flex justify-around py-2 z-50 text-[10px] text-gray-500">
-        <button onclick="navegarA('inicio')" class="flex flex-col items-center">
-            <span class="text-base">🏠</span> Inicio
-        </button>
-        <button onclick="navegarA('agendar')" class="flex flex-col items-center text-pink-600 font-bold">
-            <span class="text-base">📅</span> Agendar
-        </button>
-        <button onclick="navegarA('galeria')" class="flex flex-col items-center">
-            <span class="text-base">🖼️</span> Galería
-        </button>
-        <button onclick="navegarA('ubicacion')" class="flex flex-col items-center">
-            <span class="text-base">📍</span> Ubicación
-        </button>
-        <button onclick="navegarA('contacto')" class="flex flex-col items-center">
-            <span class="text-base">💬</span> Contacto
-        </button>
-    </nav>
-
     <script>
-        let datos = { servicio: '', precio: 0, duracion: '', profesional: '', fecha: '', hora: '' };
+        let datos = { servicio: '', precio: 0, duracion: '3', profesional: 'Ximena Babativa', fecha: '', hora: '' };
         let paso = 1;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const hoy = new Date().toISOString().split('T')[0];
+            const inputFecha = document.getElementById('input-fecha');
+            if (inputFecha) inputFecha.min = hoy;
+        });
+
+        function obtenerCitasReservadas() {
+            return JSON.parse(localStorage.getItem('citas_reservadas') || '{}');
+        }
+
+        function guardarCitaLocal(fecha, hora) {
+            const reservas = obtenerCitasReservadas();
+            if (!reservas[fecha]) reservas[fecha] = [];
+            reservas[fecha].push(hora);
+            localStorage.setItem('citas_reservadas', JSON.stringify(reservas));
+        }
 
         function navegarA(seccion) {
             const secciones = ['inicio', 'agendar', 'galeria', 'ubicacion', 'contacto'];
@@ -271,15 +264,12 @@
             const btnActivo = document.getElementById(`nav-${seccion}`);
             if (btnActivo) btnActivo.classList.add('nav-active');
 
-            if (seccion === 'agendar') {
-                reiniciarReserva();
-            }
-
+            if (seccion === 'agendar') reiniciarReserva();
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
         function reiniciarReserva() {
-            datos = { servicio: '', precio: 0, duracion: '', profesional: '', fecha: '', hora: '' };
+            datos = { servicio: '', precio: 0, duracion: '3', profesional: 'Ximena Babativa', fecha: '', hora: '' };
             paso = 1;
 
             for (let i = 1; i <= 5; i++) {
@@ -292,17 +282,24 @@
             document.getElementById('tab-1').classList.add('tab-active');
 
             document.querySelectorAll('.card-servicio').forEach(x => x.classList.remove('border-pink-500', 'bg-pink-50'));
-            document.querySelectorAll('.btn-hora').forEach(x => x.classList.remove('bg-pink-500', 'text-white'));
+            document.querySelectorAll('.btn-hora').forEach(x => {
+                x.classList.remove('bg-pink-500', 'text-white');
+                x.disabled = false;
+            });
             
             const fechaInput = document.getElementById('input-fecha');
-            if (fechaInput) fechaInput.value = '';
+            if (fechaInput) {
+                fechaInput.value = '';
+                const hoy = new Date().toISOString().split('T')[0];
+                fechaInput.min = hoy;
+            }
             
-            const nameInp = document.getElementById('cli-nombre');
-            if (nameInp) nameInp.value = '';
-            const emailInp = document.getElementById('cli-email');
-            if (emailInp) emailInp.value = '';
-            const telInp = document.getElementById('cli-tel');
-            if (telInp) telInp.value = '';
+            document.getElementById('contenedor-horas').classList.add('hidden');
+            document.getElementById('msg-horarios').classList.remove('hidden');
+
+            document.getElementById('cli-nombre').value = '';
+            document.getElementById('cli-email').value = '';
+            document.getElementById('cli-tel').value = '';
 
             document.getElementById('total-precio').innerText = '$0';
             document.getElementById('app-footer').classList.remove('hidden');
@@ -324,18 +321,42 @@
             activarBtn();
         }
 
-        function validarFecha() { datos.fecha = document.getElementById('input-fecha').value; chkPaso3(); }
+        function validarFecha() {
+            datos.fecha = document.getElementById('input-fecha').value;
+            datos.hora = '';
+            desactivarBtn();
+
+            if (!datos.fecha) return;
+
+            document.getElementById('contenedor-horas').classList.remove('hidden');
+            document.getElementById('msg-horarios').classList.add('hidden');
+
+            const reservas = obtenerCitasReservadas();
+            const horasOcupadas = reservas[datos.fecha] || [];
+
+            document.querySelectorAll('.btn-hora').forEach(btn => {
+                btn.classList.remove('bg-pink-500', 'text-white');
+                const horaBtn = btn.getAttribute('data-hora');
+                if (horasOcupadas.includes(horaBtn)) {
+                    btn.disabled = true;
+                    btn.innerText = `${horaBtn} - Ocupado`;
+                } else {
+                    btn.disabled = false;
+                    if (horaBtn === '10:00 AM') btn.innerText = '10:00 AM - Turno Mañana';
+                    if (horaBtn === '01:00 PM') btn.innerText = '01:00 PM - Turno Tarde 1';
+                    if (horaBtn === '04:00 PM') btn.innerText = '04:00 PM - Turno Tarde 2';
+                }
+            });
+        }
         
         function seleccionarHora(h, el) {
+            if (el.disabled) return;
             datos.hora = h;
             document.querySelectorAll('.btn-hora').forEach(x => x.classList.remove('bg-pink-500', 'text-white'));
             el.classList.add('bg-pink-500', 'text-white');
-            chkPaso3();
+            if (datos.fecha && datos.hora) activarBtn();
         }
-        
-        function chkPaso3() { if(datos.fecha && datos.hora) activarBtn(); }
 
-        // Validación en vivo para el Paso 4
         function validarPaso4() {
             const nombre = document.getElementById('cli-nombre').value.trim();
             const email = document.getElementById('cli-email').value.trim();
@@ -361,29 +382,26 @@
         }
 
         async function avanzarPaso() {
-            if (paso === 1) {
-                datos.profesional = 'Ximena Babativa';
-            }
+            if (paso === 1) datos.profesional = 'Ximena Babativa';
 
-            if(paso === 3) {
+            if (paso === 3) {
                 document.getElementById('r-servicio').innerText = datos.servicio;
                 document.getElementById('r-profesional').innerText = datos.profesional;
                 document.getElementById('r-fecha').innerText = `${datos.fecha} ${datos.hora}`;
             }
 
-            // PASO FINAL: ENVIAR DATOS A MAKE.COM
-            if(paso === 4) {
+            if (paso === 4) {
                 const nombre = document.getElementById('cli-nombre').value.trim();
                 const email = document.getElementById('cli-email').value.trim();
                 const tel = document.getElementById('cli-tel').value.trim();
 
-                if (!nombre || !email || !tel) {
-                    alert('Por favor completa todos los campos de contacto.');
-                    return;
-                }
-
                 const payload = {
-                    ...datos,
+                    servicio: datos.servicio,
+                    precio: datos.precio,
+                    duracion: "3",
+                    profesional: "Ximena Babativa",
+                    fecha: datos.fecha,
+                    hora: datos.hora,
                     cliente_nombre: nombre,
                     cliente_email: email,
                     cliente_telefono: tel
@@ -394,24 +412,21 @@
                 btn.disabled = true;
 
                 try {
-                    // WEBHOOK CONECTADO A MAKE.COM
-                    const WEBHOOK_URL = "https://hook.us2.make.com/pepa08t0k92q4hvjbhx2jdt694lk1pzu";
-
-                    await fetch(WEBHOOK_URL, {
+                    await fetch("https://hook.us2.make.com/pepa08t0k92q4hvjbhx2jdt694lk1pzu", {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify(payload)
                     });
 
-                    // Transición a pantalla de Éxito
+                    guardarCitaLocal(datos.fecha, datos.hora);
+
                     document.getElementById('paso-4').classList.add('hidden');
                     document.getElementById('paso-5').classList.remove('hidden');
                     document.getElementById('app-footer').classList.add('hidden');
                     document.getElementById('barra-progreso').classList.add('hidden');
 
                 } catch (error) {
-                    console.error('Error al enviar la reserva:', error);
-                    alert('Hubo un error al procesar el agendamiento. Por favor intenta de nuevo.');
+                    alert('Error al agendar. Intenta de nuevo.');
                     btn.innerText = 'Continuar';
                     btn.disabled = false;
                 }
@@ -424,13 +439,9 @@
             document.getElementById(`paso-${paso}`).classList.remove('hidden');
             document.getElementById(`tab-${paso}`).classList.add('tab-active');
             
-            if (paso === 2) {
-                activarBtn();
-            } else if (paso === 4) {
-                validarPaso4();
-            } else {
-                desactivarBtn();
-            }
+            if (paso === 2) activarBtn();
+            else if (paso === 4) validarPaso4();
+            else desactivarBtn();
         }
     </script>
 </body>
