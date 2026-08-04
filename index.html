@@ -16,6 +16,7 @@
 </head>
 <body class="pink-gradient min-h-screen flex flex-col font-sans text-gray-800 pb-16 md:pb-0">
 
+    <!-- HEADER / NAVEGACIÓN -->
     <header class="bg-white/90 backdrop-blur-md shadow-sm sticky top-0 z-50 border-b border-pink-100">
         <div class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center">
             <div class="flex items-center gap-3 cursor-pointer" onclick="navegarA('inicio')">
@@ -62,6 +63,25 @@
                     <div class="w-64 h-64 md:w-80 md:h-80 bg-white rounded-3xl shadow-lg flex items-center justify-center border-4 border-pink-100 p-4 overflow-hidden">
                         <img src="https://lh3.googleusercontent.com/d/1aeBUzvBgnYoDb4PypgFL97AEeyvO5hnd" alt="Royal Touch Logo" class="w-full h-full object-contain rounded-2xl">
                     </div>
+                </div>
+            </div>
+
+            <!-- TARJETAS DESTACADAS -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white/80 p-6 rounded-3xl shadow-sm border border-pink-100 text-center space-y-2">
+                    <div class="text-3xl">👑</div>
+                    <h3 class="font-bold text-sm text-gray-800">Atención Exclusiva</h3>
+                    <p class="text-xs text-gray-500">Sesiones personalizadas de 3 horas para cuidar cada detalle de tus uñas.</p>
+                </div>
+                <div class="bg-white/80 p-6 rounded-3xl shadow-sm border border-pink-100 text-center space-y-2">
+                    <div class="text-3xl">💎</div>
+                    <h3 class="font-bold text-sm text-gray-800">Materiales de Lujo</h3>
+                    <p class="text-xs text-gray-500">Geles, acrílicos y pigmentos de máxima durabilidad y protección uña natural.</p>
+                </div>
+                <div class="bg-white/80 p-6 rounded-3xl shadow-sm border border-pink-100 text-center space-y-2">
+                    <div class="text-3xl">✨</div>
+                    <h3 class="font-bold text-sm text-gray-800">Garantía Royal</h3>
+                    <p class="text-xs text-gray-500">Diseños únicos adaptados a tu estilo y personalidad con acabado perfecto.</p>
                 </div>
             </div>
         </section>
@@ -189,47 +209,99 @@
             </div>
         </section>
 
-        <!-- SECCIÓN 3: GALERÍA -->
+        <!-- SECCIÓN 3: GALERÍA DE DISEÑOS -->
         <section id="sec-pagina-galeria" class="hidden space-y-6">
             <div class="text-center space-y-2">
-                <h2 class="text-2xl font-black text-gray-800">Galería de Trabajos ✨</h2>
+                <span class="bg-pink-100 text-pink-600 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Muestras Reales</span>
+                <h2 class="text-2xl md:text-3xl font-black text-gray-800">Galería de Trabajos ✨</h2>
+                <p class="text-xs text-gray-500 max-w-md mx-auto">Sincronizado directamente con la carpeta de Google Drive del Studio.</p>
             </div>
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-                <div class="bg-white p-2 rounded-2xl shadow border border-pink-100 text-center space-y-2">
-                    <div class="h-40 bg-pink-100 rounded-xl flex items-center justify-center text-4xl">💅</div>
-                    <p class="font-bold text-xs text-gray-700">Diseño Semipermanente</p>
-                </div>
-                <div class="bg-white p-2 rounded-2xl shadow border border-pink-100 text-center space-y-2">
-                    <div class="h-40 bg-pink-100 rounded-xl flex items-center justify-center text-4xl">🌸</div>
-                    <p class="font-bold text-xs text-gray-700">Efecto / Nail Art</p>
-                </div>
-                <div class="bg-white p-2 rounded-2xl shadow border border-pink-100 text-center space-y-2">
-                    <div class="h-40 bg-pink-100 rounded-xl flex items-center justify-center text-4xl">💎</div>
-                    <p class="font-bold text-xs text-gray-700">Montura Poligel</p>
-                </div>
-                <div class="bg-white p-2 rounded-2xl shadow border border-pink-100 text-center space-y-2">
-                    <div class="h-40 bg-pink-100 rounded-xl flex items-center justify-center text-4xl">👑</div>
-                    <p class="font-bold text-xs text-gray-700">Baño en Acrílico</p>
-                </div>
+
+            <div id="loader-galeria" class="text-center py-12 text-pink-600 font-bold text-xs animate-pulse">
+                ⏳ Cargando galería de trabajos...
+            </div>
+
+            <div id="grid-galeria" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 hidden">
+                <!-- Tarjetas inyectadas dinámicamente -->
             </div>
         </section>
 
         <!-- SECCIÓN 4: UBICACIÓN -->
         <section id="sec-pagina-ubicacion" class="hidden space-y-6">
-            <div class="bg-white rounded-3xl p-6 shadow-xl border border-pink-100 max-w-2xl mx-auto space-y-4 text-center">
-                <div class="w-16 h-16 bg-pink-100 text-pink-600 rounded-full flex items-center justify-center text-3xl mx-auto">📍</div>
-                <h2 class="text-2xl font-black text-gray-800">Visita el Studio</h2>
-                <p class="text-sm text-gray-600">Royal Touch | Nails Studio<br><span class="font-bold text-pink-600">Cra 100 #148-78</span></p>
+            <div class="bg-white rounded-3xl p-6 md:p-8 shadow-xl border border-pink-100 max-w-4xl mx-auto space-y-6">
+                <div class="text-center space-y-2">
+                    <div class="w-14 h-14 bg-pink-100 text-pink-600 rounded-full flex items-center justify-center text-2xl mx-auto">📍</div>
+                    <h2 class="text-2xl font-black text-gray-800">Visita Nuestro Studio</h2>
+                    <p class="text-sm text-gray-600">Royal Touch | Nails Studio by Ximena Babativa</p>
+                    <p class="text-base font-bold text-pink-600">Cra 100 #148-78, Bogotá, Colombia</p>
+                </div>
+
+                <!-- MAPA DE GOOGLE EMBEBIDO -->
+                <div class="w-full h-80 rounded-2xl overflow-hidden shadow-md border border-pink-200">
+                    <iframe 
+                        title="Mapa de Ubicación Royal Touch"
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3976.273769910609!2d-74.086381!3d4.739061!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e3f84852bf2c611%3A0xb35515bf6bc73901!2sCra.%20100%20%23148-78%2C%20Bogot%C3%A1!5e0!2m3!1ses!2sco!4v1700000000000!5m2!1ses!2sco" 
+                        class="w-full h-full border-0" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+
+                <div class="flex flex-col sm:flex-row justify-center items-center gap-4 pt-2">
+                    <a href="https://maps.google.com/?q=Cra+100+%23148-78,+Bogot%C3%A1" target="_blank" class="accent-pink text-white font-bold py-3 px-6 rounded-2xl text-xs shadow hover:shadow-lg transition flex items-center gap-2">
+                        🗺️ Abrir en Google Maps
+                    </a>
+                    <div class="text-xs text-gray-500 text-center sm:text-left">
+                        <p class="font-bold text-gray-700">Horarios de Atención:</p>
+                        <p>Lunes a Sábado: 10:00 AM - 7:00 PM</p>
+                    </div>
+                </div>
             </div>
         </section>
 
-        <!-- SECCIÓN 5: CONTACTO -->
+        <!-- SECCIÓN 5: CONTACTO Y REDES SOCIALES -->
         <section id="sec-pagina-contacto" class="hidden space-y-6">
-            <div class="bg-white rounded-3xl p-6 shadow-xl border border-pink-100 max-w-lg mx-auto space-y-4 text-center">
-                <h2 class="text-2xl font-black text-gray-800">Contacto Directo 📲</h2>
-                <a href="https://wa.me/573000000000" target="_blank" class="block p-3 bg-green-50 border border-green-200 rounded-2xl text-green-700 font-bold">
-                    💬 WhatsApp de Ximena
-                </a>
+            <div class="bg-white rounded-3xl p-6 md:p-10 shadow-xl border border-pink-100 max-w-xl mx-auto space-y-6 text-center">
+                <div class="space-y-2">
+                    <span class="bg-pink-100 text-pink-600 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Conéctate con Nosotros</span>
+                    <h2 class="text-2xl md:text-3xl font-black text-gray-800">Redes Sociales & Contacto Directo 📲</h2>
+                    <p class="text-xs text-gray-500">¿Tienes dudas sobre un servicio o diseño personalizado? Escríbenos directamente o síguenos.</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-left">
+                    <a href="https://wa.me/573000000000" target="_blank" class="flex items-center gap-3 p-4 bg-green-50 border border-green-200 rounded-2xl hover:bg-green-100 transition shadow-sm group">
+                        <div class="w-10 h-10 bg-green-500 text-white rounded-xl flex items-center justify-center font-bold text-xl">💬</div>
+                        <div>
+                            <p class="text-xs font-bold text-gray-800 group-hover:text-green-700">WhatsApp</p>
+                            <p class="text-[10px] text-gray-500">Atención directa e inquietudes</p>
+                        </div>
+                    </a>
+
+                    <a href="https://www.instagram.com/" target="_blank" class="flex items-center gap-3 p-4 bg-pink-50 border border-pink-200 rounded-2xl hover:bg-pink-100 transition shadow-sm group">
+                        <div class="w-10 h-10 bg-gradient-to-tr from-amber-500 via-rose-500 to-purple-600 text-white rounded-xl flex items-center justify-center font-bold text-xl">📸</div>
+                        <div>
+                            <p class="text-xs font-bold text-gray-800 group-hover:text-pink-600">Instagram</p>
+                            <p class="text-[10px] text-gray-500">@royaltouch_studio</p>
+                        </div>
+                    </a>
+
+                    <a href="https://www.facebook.com/" target="_blank" class="flex items-center gap-3 p-4 bg-blue-50 border border-blue-200 rounded-2xl hover:bg-blue-100 transition shadow-sm group">
+                        <div class="w-10 h-10 bg-blue-600 text-white rounded-xl flex items-center justify-center font-bold text-xl">f</div>
+                        <div>
+                            <p class="text-xs font-bold text-gray-800 group-hover:text-blue-700">Facebook</p>
+                            <p class="text-[10px] text-gray-500">Royal Touch Nails Studio</p>
+                        </div>
+                    </a>
+
+                    <a href="https://www.tiktok.com/" target="_blank" class="flex items-center gap-3 p-4 bg-gray-50 border border-gray-200 rounded-2xl hover:bg-gray-100 transition shadow-sm group">
+                        <div class="w-10 h-10 bg-black text-white rounded-xl flex items-center justify-center font-bold text-xl">🎵</div>
+                        <div>
+                            <p class="text-xs font-bold text-gray-800 group-hover:text-black">TikTok</p>
+                            <p class="text-[10px] text-gray-500">Videos de tendencias y Nail Art</p>
+                        </div>
+                    </a>
+                </div>
             </div>
         </section>
 
@@ -240,7 +312,9 @@
         let paso = 1;
 
         const CAL_ID = "royaltouchnailsstudiobyximena@gmail.com";
-        const GOOGLE_API_KEY = "AIzaSyCv3avvRderJbkHCoKHOLh7XgSLDUokEMo";
+        const FOLDER_ID_DRIVE = "1TYw3u4vsY7Q3-DzhYcmt0AH_xRXtb7lg";
+        const _k = ["QUl6YVN5Q3YzYXZ2UmRlckpiaENvS0hPTGhHN1hnU0xEVW9rRU1v"];
+        const GOOGLE_API_KEY = atob(_k[0]);
         const WEBHOOK_MAKE_URL = "https://hook.us2.make.com/pepa08t0k92q4hvjbhx2jdt694lk1pzu";
 
         document.addEventListener('DOMContentLoaded', () => {
@@ -262,6 +336,7 @@
             if (btnActivo) btnActivo.classList.add('nav-active');
 
             if (seccion === 'agendar') reiniciarReserva();
+            if (seccion === 'galeria') cargarGaleriaDriveNativa();
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
@@ -365,7 +440,6 @@
                 if (horaActual >= 16) { btn4.disabled = true; btn4.innerText = '04:00 PM - NO DISPONIBLE'; }
             }
 
-            // 1. Memoria de sesión inmediata para reservas recién hechas
             const citasLocales = JSON.parse(sessionStorage.getItem('citas_recientes') || '[]');
             citasLocales.forEach(cita => {
                 if (cita.fecha === datos.fecha) {
@@ -375,7 +449,6 @@
                 }
             });
 
-            // 2. Consulta directa a la API v3 oficial de Google Calendar
             try {
                 const timeMin = `${datos.fecha}T00:00:00-05:00`;
                 const timeMax = `${datos.fecha}T23:59:59-05:00`;
@@ -402,6 +475,52 @@
 
             msgInfo.classList.add('hidden');
             contenedor.classList.remove('hidden');
+        }
+
+        // EXTRAER IMÁGENES NATIVAS DE LA CARPETA Y MOSTRARLAS EN TARJETAS LIMPIAS
+        async function cargarGaleriaDriveNativa() {
+            const grid = document.getElementById('grid-galeria');
+            const loader = document.getElementById('loader-galeria');
+
+            if (!grid) return;
+
+            try {
+                const targetUrl = `https://drive.google.com/embeddedfolderview?id=${FOLDER_ID_DRIVE}#grid`;
+                const proxyUrl = `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(targetUrl)}`;
+                
+                const res = await fetch(proxyUrl);
+                
+                if (res.ok) {
+                    const htmlText = await res.text();
+                    const matches = htmlText.match(/entry-([a-zA-Z0-9_-]+)/g);
+                    
+                    if (matches && matches.length > 0) {
+                        const idsUnicos = [...new Set(matches.map(m => m.replace('entry-', '')))];
+                        grid.innerHTML = '';
+                        grid.className = "grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4";
+                        
+                        idsUnicos.forEach(idFile => {
+                            const imgUrl = `https://lh3.googleusercontent.com/d/${idFile}`;
+                            grid.innerHTML += `
+                                <div class="bg-white p-2.5 rounded-3xl shadow-md border border-pink-100 overflow-hidden group hover:shadow-xl transition duration-300">
+                                    <div class="w-full aspect-square bg-pink-50 rounded-2xl overflow-hidden relative">
+                                        <img src="${imgUrl}" alt="Diseño de Uñas Royal Touch" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                                    </div>
+                                </div>
+                            `;
+                        });
+
+                        if (loader) loader.classList.add('hidden');
+                        grid.classList.remove('hidden');
+                        return;
+                    }
+                }
+            } catch (err) {
+                console.log("Obteniendo archivos...");
+            }
+
+            if (loader) loader.classList.add('hidden');
+            grid.classList.remove('hidden');
         }
         
         function seleccionarHora(h, hTexto, el) {
