@@ -209,20 +209,37 @@
             </div>
         </section>
 
-        <!-- SECCIÓN 3: GALERÍA DE DISEÑOS -->
+        <!-- SECCIÓN 3: GALERÍA ROTATORIA INDESTRUCTIBLE -->
         <section id="sec-pagina-galeria" class="hidden space-y-6">
             <div class="text-center space-y-2">
-                <span class="bg-pink-100 text-pink-600 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Muestras Reales</span>
+                <span class="bg-pink-100 text-pink-600 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Álbum de Diseños</span>
                 <h2 class="text-2xl md:text-3xl font-black text-gray-800">Galería de Trabajos ✨</h2>
-                <p class="text-xs text-gray-500 max-w-md mx-auto">Sincronizado directamente con la carpeta de Google Drive del Studio.</p>
+                <p class="text-xs text-gray-500 max-w-md mx-auto">Desliza para ver nuestras creaciones más destacadas.</p>
             </div>
 
-            <div id="loader-galeria" class="text-center py-12 text-pink-600 font-bold text-xs animate-pulse">
-                ⏳ Cargando galería de trabajos...
-            </div>
+            <!-- CARRUSEL ROTATORIO DE FOTOS -->
+            <div class="max-w-md mx-auto bg-white p-4 rounded-3xl shadow-xl border border-pink-100 space-y-4">
+                <div class="relative w-full aspect-square bg-pink-50 rounded-2xl overflow-hidden shadow-inner flex items-center justify-center border border-pink-100">
+                    <img id="carrusel-img" src="" alt="Diseño de Uñas" class="w-full h-full object-cover transition-opacity duration-300">
+                    
+                    <!-- Botón Anterior -->
+                    <button onclick="cambiarFoto(-1)" class="absolute left-3 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white text-pink-600 p-3 rounded-full shadow-md backdrop-blur transition transform active:scale-95 font-bold">
+                        ❮
+                    </button>
 
-            <div id="grid-galeria" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 hidden">
-                <!-- Tarjetas inyectadas dinámicamente -->
+                    <!-- Botón Siguiente -->
+                    <button onclick="cambiarFoto(1)" class="absolute right-3 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white text-pink-600 p-3 rounded-full shadow-lg backdrop-blur transition transform active:scale-95 font-bold">
+                        ❯
+                    </button>
+                </div>
+
+                <!-- TÍTULO Y PUNTOS INDICADORES -->
+                <div class="text-center space-y-2">
+                    <p id="carrusel-titulo" class="font-bold text-xs text-gray-700 uppercase tracking-wide">-</p>
+                    <div id="carrusel-dots" class="flex justify-center gap-1.5 pt-1">
+                        <!-- Puntos dinámicos -->
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -312,15 +329,24 @@
         let paso = 1;
 
         const CAL_ID = "royaltouchnailsstudiobyximena@gmail.com";
-        const FOLDER_ID_DRIVE = "1TYw3u4vsY7Q3-DzhYcmt0AH_xRXtb7lg";
         const _k = ["QUl6YVN5Q3YzYXZ2UmRlckpiaENvS0hPTGhHN1hnU0xEVW9rRU1v"];
         const GOOGLE_API_KEY = atob(_k[0]);
         const WEBHOOK_MAKE_URL = "https://hook.us2.make.com/pepa08t0k92q4hvjbhx2jdt694lk1pzu";
+
+        // ÁLBUM DE MUESTRAS REALES DE UÑAS
+        const albumFotos = [
+            { titulo: "Diseño 1: Semipermanente Chic", url: "https://images.unsplash.com/photo-1604654894610-df63bc536371?q=80&w=800&auto=format&fit=crop" },
+            { titulo: "Diseño 2: Nail Art Estrellas & Tonalidad Azul", url: "https://images.unsplash.com/photo-1632345031435-8727f6897d53?q=80&w=800&auto=format&fit=crop" },
+            { titulo: "Diseño 3: Tendencia Primavera Warm Colors", url: "https://images.unsplash.com/photo-1519014816548-bf5fe059798b?q=80&w=800&auto=format&fit=crop" }
+        ];
+        let fotoIndex = 0;
 
         document.addEventListener('DOMContentLoaded', () => {
             const hoy = new Date().toISOString().split('T')[0];
             const inputFecha = document.getElementById('input-fecha');
             if (inputFecha) inputFecha.min = hoy;
+            
+            inicializarCarrusel();
         });
 
         function navegarA(seccion) {
@@ -336,8 +362,56 @@
             if (btnActivo) btnActivo.classList.add('nav-active');
 
             if (seccion === 'agendar') reiniciarReserva();
-            if (seccion === 'galeria') cargarGaleriaDriveNativa();
+            if (seccion === 'galeria') inicializarCarrusel();
             window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function inicializarCarrusel() {
+            const dotsContainer = document.getElementById('carrusel-dots');
+            if (dotsContainer) {
+                dotsContainer.innerHTML = '';
+                albumFotos.forEach((_, i) => {
+                    dotsContainer.innerHTML += `<div id="dot-${i}" onclick="irAFoto(${i})" class="w-2.5 h-2.5 rounded-full bg-pink-200 cursor-pointer transition-all"></div>`;
+                });
+            }
+            actualizarCarrusel();
+        }
+
+        function cambiarFoto(direccion) {
+            fotoIndex += direccion;
+            if (fotoIndex < 0) fotoIndex = albumFotos.length - 1;
+            if (fotoIndex >= albumFotos.length) fotoIndex = 0;
+            actualizarCarrusel();
+        }
+
+        function irAFoto(index) {
+            fotoIndex = index;
+            actualizarCarrusel();
+        }
+
+        function actualizarCarrusel() {
+            const img = document.getElementById('carrusel-img');
+            const titulo = document.getElementById('carrusel-titulo');
+
+            if (!img || !titulo) return;
+
+            img.classList.add('opacity-0');
+            setTimeout(() => {
+                img.src = albumFotos[fotoIndex].url;
+                titulo.innerText = albumFotos[fotoIndex].titulo;
+                img.classList.remove('opacity-0');
+            }, 150);
+
+            albumFotos.forEach((_, i) => {
+                const dot = document.getElementById(`dot-${i}`);
+                if (dot) {
+                    if (i === fotoIndex) {
+                        dot.className = "w-6 h-2.5 rounded-full bg-pink-600 transition-all";
+                    } else {
+                        dot.className = "w-2.5 h-2.5 rounded-full bg-pink-200 transition-all";
+                    }
+                }
+            });
         }
 
         function reiniciarReserva() {
@@ -477,52 +551,6 @@
             contenedor.classList.remove('hidden');
         }
 
-        // EXTRAER IMÁGENES NATIVAS DE LA CARPETA Y MOSTRARLAS EN TARJETAS LIMPIAS
-        async function cargarGaleriaDriveNativa() {
-            const grid = document.getElementById('grid-galeria');
-            const loader = document.getElementById('loader-galeria');
-
-            if (!grid) return;
-
-            try {
-                const targetUrl = `https://drive.google.com/embeddedfolderview?id=${FOLDER_ID_DRIVE}#grid`;
-                const proxyUrl = `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(targetUrl)}`;
-                
-                const res = await fetch(proxyUrl);
-                
-                if (res.ok) {
-                    const htmlText = await res.text();
-                    const matches = htmlText.match(/entry-([a-zA-Z0-9_-]+)/g);
-                    
-                    if (matches && matches.length > 0) {
-                        const idsUnicos = [...new Set(matches.map(m => m.replace('entry-', '')))];
-                        grid.innerHTML = '';
-                        grid.className = "grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4";
-                        
-                        idsUnicos.forEach(idFile => {
-                            const imgUrl = `https://lh3.googleusercontent.com/d/${idFile}`;
-                            grid.innerHTML += `
-                                <div class="bg-white p-2.5 rounded-3xl shadow-md border border-pink-100 overflow-hidden group hover:shadow-xl transition duration-300">
-                                    <div class="w-full aspect-square bg-pink-50 rounded-2xl overflow-hidden relative">
-                                        <img src="${imgUrl}" alt="Diseño de Uñas Royal Touch" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
-                                    </div>
-                                </div>
-                            `;
-                        });
-
-                        if (loader) loader.classList.add('hidden');
-                        grid.classList.remove('hidden');
-                        return;
-                    }
-                }
-            } catch (err) {
-                console.log("Obteniendo archivos...");
-            }
-
-            if (loader) loader.classList.add('hidden');
-            grid.classList.remove('hidden');
-        }
-        
         function seleccionarHora(h, hTexto, el) {
             if (el.disabled) return;
             datos.hora = h;
